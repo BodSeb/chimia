@@ -1,463 +1,1467 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Chimia Pielii • Statistici & Produse de Igienă</title>
-  <!-- Font premium + icons -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChemPure — Știința Igienei</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #03060f;
+    --surface: #070d1a;
+    --card: #0c1526;
+    --accent: #00e5ff;
+    --accent2: #7b2fff;
+    --accent3: #ff6b35;
+    --gold: #c9a84c;
+    --text: #e8f4f8;
+    --muted: #6a8fa8;
+    --border: rgba(0,229,255,0.12);
+    --glow: 0 0 40px rgba(0,229,255,0.15);
+  }
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #f7f5f2;
-      color: #2e2e2c;
-      line-height: 1.5;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 2rem 1.5rem;
-    }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .premium-container {
-      max-width: 1300px;
-      width: 100%;
-      background: rgba(255, 251, 247, 0.8);
-      backdrop-filter: blur(18px);
-      background: #fffcf8;
-      border-radius: 3.5rem;
-      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(210, 180, 140, 0.2);
-      padding: 2.8rem 2.5rem;
-      transition: all 0.2s ease;
-    }
+  html { scroll-behavior: smooth; }
 
-    @media (max-width: 700px) {
-      body {
-        padding: 0.8rem;
-      }
-      .premium-container {
-        padding: 1.8rem 1.2rem;
-        border-radius: 2.5rem;
-      }
-    }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
 
-    /* headings */
-    h1, h2, h3 {
-      font-weight: 600;
-      letter-spacing: -0.3px;
-    }
+  /* ── CUSTOM CURSOR ── */
+  .cursor {
+    position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999;
+    mix-blend-mode: difference;
+  }
+  .cursor-dot {
+    width: 8px; height: 8px; background: var(--accent);
+    border-radius: 50%; transform: translate(-50%,-50%);
+    transition: width .15s, height .15s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px; border: 1.5px solid var(--accent);
+    border-radius: 50%; transform: translate(-50%,-50%);
+    transition: all .25s ease;
+    opacity: .6;
+    position: absolute; top: 0; left: 0;
+  }
+  body:hover .cursor-dot { width: 10px; height: 10px; }
 
-    .title-section {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 2.5rem;
-      border-bottom: 1px solid #e8d9cc;
-      padding-bottom: 1.2rem;
-    }
+  /* ── ANIMATED BACKGROUND ── */
+  .bg-grid {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
 
-    .title-section h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.8rem;
-      font-weight: 600;
-      color: #3b2e24;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-    }
+  .bg-orbs {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  }
+  .orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); opacity: .18;
+    animation: orbFloat linear infinite;
+  }
+  .orb1 { width:500px;height:500px;background:var(--accent2);top:-10%;left:-10%;animation-duration:25s; }
+  .orb2 { width:400px;height:400px;background:var(--accent);bottom:-5%;right:-5%;animation-duration:20s;animation-delay:-8s; }
+  .orb3 { width:300px;height:300px;background:var(--accent3);top:40%;left:60%;animation-duration:30s;animation-delay:-15s; }
+  @keyframes orbFloat {
+    0%,100%{transform:translate(0,0) scale(1);}
+    33%{transform:translate(30px,-30px) scale(1.05);}
+    66%{transform:translate(-20px,20px) scale(.95);}
+  }
 
-    .subtitle-stats {
-      background: #f3ede7;
-      padding: 0.5rem 1.3rem;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: #5e4b3a;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      backdrop-filter: blur(10px);
-    }
+  /* ── PARTICLES ── */
+  #particles { position:fixed;inset:0;z-index:0;pointer-events:none; }
 
-    .grid-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1.3rem;
-      margin: 2rem 0 2.5rem;
-    }
+  /* ── MAIN LAYOUT ── */
+  main { position: relative; z-index: 1; }
 
-    .stat-card {
-      background: #ffffff;
-      border-radius: 2rem;
-      padding: 1.5rem 1.2rem;
-      box-shadow: 0 8px 24px rgba(160, 130, 100, 0.08);
-      border: 1px solid #f0e4d8;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: transform 0.2s ease, box-shadow 0.2s;
-    }
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(3,6,15,.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    animation: slideDown .8s ease forwards;
+  }
+  @keyframes slideDown { from{transform:translateY(-100%);opacity:0;} to{transform:translateY(0);opacity:1;} }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; letter-spacing: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: .75rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    transition: color .3s; position: relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px;
+    background: var(--accent); transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
 
-    .stat-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 30px rgba(140, 110, 70, 0.12);
-    }
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 6rem 3rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-content { text-align: center; max-width: 900px; }
+  .hero-label {
+    font-size: .65rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 2rem;
+    animation: fadeUp .8s .3s both;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    line-height: .9; letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeUp .8s .5s both;
+  }
+  .hero-title .line1 { color: var(--text); display: block; }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    background-size: 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: fadeUp .8s .5s both, gradShift 4s linear infinite;
+  }
+  @keyframes gradShift { 0%{background-position:0%}100%{background-position:200%} }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic; color: var(--muted);
+    line-height: 1.8; margin-bottom: 3rem;
+    animation: fadeUp .8s .7s both;
+  }
+  .hero-cta {
+    display: inline-flex; gap: 1.5rem;
+    animation: fadeUp .8s .9s both;
+  }
+  .btn {
+    padding: .9rem 2.5rem; border: none; cursor: pointer;
+    font-family: 'DM Mono', monospace; font-size: .75rem;
+    letter-spacing: 2px; text-transform: uppercase; text-decoration: none;
+    transition: all .3s; display: inline-block;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #000; font-weight: 500;
+    clip-path: polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,229,255,.3); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+    clip-path: polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,229,255,.05); }
 
-    .stat-icon {
-      font-size: 2rem;
-      color: #b78b5a;
-      margin-bottom: 0.5rem;
-    }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: var(--muted); font-size: .6rem; letter-spacing: 3px;
+    animation: fadeUp 1s 1.2s both;
+  }
+  .scroll-line {
+    width: 1px; height: 50px; background: linear-gradient(var(--accent), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:.3;transform:scaleY(1);} 50%{opacity:1;transform:scaleY(1.2);} }
 
-    .stat-value {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.1rem;
-      font-weight: 700;
-      color: #3e3629;
-      line-height: 1.1;
-    }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
 
-    .stat-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #7b6b5c;
-      margin-top: 0.3rem;
-    }
+  /* ── MOLECULE HERO VISUAL ── */
+  .molecule-visual {
+    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+    width: 320px; height: 320px; opacity: .15;
+  }
+  .molecule-visual svg { width: 100%; height: 100%;
+    animation: spin 30s linear infinite;
+  }
+  @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
 
-    .ph-scale-section {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 2rem;
-      background: #f9f3ec;
-      border-radius: 2.5rem;
-      padding: 1.8rem 2rem;
-      margin: 2.2rem 0;
-    }
+  /* ── SECTIONS COMMON ── */
+  section { padding: 7rem 3rem; position: relative; }
+  .section-label {
+    font-size: .6rem; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1; margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+  .section-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--muted); line-height: 1.9;
+    max-width: 650px;
+  }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    margin: 1.5rem 0;
+  }
 
-    .ph-bar-container {
-      flex: 2;
-      min-width: 240px;
-    }
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+  .stat-item {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-item::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,.05), transparent);
+    opacity: 0; transition: opacity .4s;
+  }
+  .stat-item:hover::before { opacity: 1; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .stat-desc { font-size: .7rem; color: var(--muted); letter-spacing: 2px; margin-top: .3rem; }
 
-    .ph-labels {
-      display: flex;
-      justify-content: space-between;
-      font-weight: 600;
-      font-size: 0.8rem;
-      color: #5f5344;
-      margin-bottom: 0.4rem;
-    }
+  /* ── CHEMISTRY INTRO ── */
+  .chem-intro { background: var(--surface); }
+  .chem-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center; margin-top: 4rem;
+  }
+  .chem-text p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--muted); line-height: 1.9; margin-bottom: 1.5rem;
+  }
+  .chem-text p span { color: var(--accent); font-style: italic; }
 
-    .ph-track {
-      height: 24px;
-      background: linear-gradient(to right, #d4a373, #e9d6c3, #c1a78b, #b08968);
-      border-radius: 30px;
-      position: relative;
-      margin: 0.4rem 0 0.9rem;
-      box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
-    }
+  /* ── PERIODIC TABLE CARDS ── */
+  .elements-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 3rem;
+  }
+  .element-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1.2rem; text-align: center;
+    transition: all .35s; position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .element-card::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(0,229,255,.08), rgba(123,47,255,.08));
+    opacity: 0; transition: opacity .35s;
+  }
+  .element-card:hover { transform: translateY(-5px) scale(1.03); border-color: var(--accent); box-shadow: var(--glow); }
+  .element-card:hover::before { opacity: 1; }
+  .el-num { font-size: .6rem; color: var(--muted); }
+  .el-symbol {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    color: var(--accent); margin: .2rem 0;
+  }
+  .el-name { font-size: .6rem; color: var(--text); letter-spacing: 1px; }
+  .el-mass { font-size: .55rem; color: var(--muted); margin-top: .2rem; }
+  .el-role { font-size: .55rem; color: var(--gold); margin-top: .4rem; letter-spacing: .5px; }
 
-    .ph-marker {
-      position: absolute;
-      top: -6px;
-      left: 38%; /* approx 4.5-5.5 range */
-      width: 22%;
-      height: 36px;
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(6px);
-      border: 2px solid #5e4430;
-      border-radius: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: #3e2e1f;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    }
+  /* ── PRODUCTS ── */
+  .products-section { background: var(--bg); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem;
+  }
+  .product-card {
+    background: var(--card); border: 1px solid var(--border);
+    overflow: hidden; position: relative;
+    transition: all .4s; group: true;
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(0,0,0,.5), var(--glow); border-color: var(--accent); }
+  .product-icon {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .product-icon::before {
+    content:''; position:absolute;inset:0;
+    transition: opacity .4s;
+  }
+  .pi-blue::before { background: linear-gradient(135deg, rgba(0,229,255,.1), rgba(123,47,255,.1)); }
+  .pi-purple::before { background: linear-gradient(135deg, rgba(123,47,255,.12), rgba(255,107,53,.08)); }
+  .pi-orange::before { background: linear-gradient(135deg, rgba(255,107,53,.1), rgba(201,168,76,.1)); }
+  .product-card:hover .product-icon::before { opacity: 1.5; }
+  .product-emoji { position: relative; z-index: 1; animation: floatEmoji 3s ease infinite; }
+  .product-card:nth-child(2) .product-emoji { animation-delay: -1s; }
+  .product-card:nth-child(3) .product-emoji { animation-delay: -2s; }
+  @keyframes floatEmoji { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+  .product-body { padding: 1.8rem; }
+  .product-cat { font-size: .6rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600;
+    margin-bottom: .8rem; color: var(--text);
+  }
+  .product-desc { font-size: .8rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+  .product-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tag {
+    font-size: .6rem; letter-spacing: 1px; padding: .3rem .8rem;
+    border: 1px solid var(--border); color: var(--muted);
+    transition: all .2s;
+  }
+  .product-card:hover .tag { border-color: rgba(0,229,255,.3); color: var(--accent); }
 
-    .ph-desc {
-      flex: 1.2;
-      font-weight: 500;
-      color: #4a3b2c;
-    }
+  /* ── FORMULAS / REACTIONS ── */
+  .reactions-section { background: var(--surface); }
+  .reactions-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 4rem;
+  }
+  .reaction-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2.5rem; position: relative; overflow: hidden;
+    transition: all .35s;
+  }
+  .reaction-card:hover { border-color: var(--accent2); box-shadow: 0 0 40px rgba(123,47,255,.15); }
+  .reaction-card::after {
+    content: ''; position: absolute; top: -1px; left: 0; width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width .5s;
+  }
+  .reaction-card:hover::after { width: 100%; }
+  .react-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    color: var(--text); margin-bottom: 1rem; letter-spacing: 2px;
+  }
+  .formula {
+    background: rgba(0,0,0,.4); border: 1px solid rgba(0,229,255,.1);
+    padding: .8rem 1.2rem; margin: 1rem 0;
+    font-size: 1.1rem; letter-spacing: 1px;
+    color: var(--accent); text-align: center;
+    font-family: 'DM Mono', monospace;
+    position: relative;
+  }
+  .formula sub { font-size: .65em; color: var(--accent2); }
+  .react-desc { font-size: .78rem; color: var(--muted); line-height: 1.7; }
+  .react-note { margin-top: 1rem; font-size: .7rem; color: var(--gold); font-style: italic; }
 
-    .ingredients-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.8rem;
-      margin: 2.4rem 0 1.5rem;
-    }
+  /* ── INGREDIENTS TABLE ── */
+  .ingredients-section { background: var(--bg); }
+  .table-wrapper { margin-top: 4rem; overflow-x: auto; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: .78rem;
+  }
+  thead tr {
+    background: rgba(0,229,255,.08);
+    border-bottom: 2px solid var(--accent);
+  }
+  th {
+    padding: 1.2rem 1.5rem; text-align: left;
+    font-size: .6rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent);
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .25s;
+  }
+  tbody tr:hover { background: rgba(0,229,255,.04); }
+  td { padding: 1.1rem 1.5rem; color: var(--muted); }
+  td:first-child { color: var(--text); font-weight: 500; }
+  .badge {
+    display: inline-block; padding: .2rem .7rem;
+    font-size: .6rem; letter-spacing: 1px;
+    border-radius: 0;
+  }
+  .badge-safe { background: rgba(0,229,255,.1); color: var(--accent); border: 1px solid rgba(0,229,255,.2); }
+  .badge-caution { background: rgba(255,107,53,.1); color: var(--accent3); border: 1px solid rgba(255,107,53,.2); }
+  .badge-natural { background: rgba(76,201,122,.1); color: #4cc97a; border: 1px solid rgba(76,201,122,.2); }
 
-    .card-premium {
-      background: #ffffff;
-      border-radius: 2.2rem;
-      padding: 1.6rem 1.5rem;
-      border: 1px solid #eadbcb;
-      transition: all 0.2s;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
-    }
+  /* ── PROCESS TIMELINE ── */
+  .process-section { background: var(--surface); }
+  .timeline { margin-top: 5rem; position: relative; }
+  .timeline::before {
+    content:''; position:absolute; left: 50%; top:0; bottom:0; width:1px;
+    background: linear-gradient(var(--accent), var(--accent2), transparent);
+    transform: translateX(-50%);
+  }
+  .tl-item {
+    display: grid; grid-template-columns: 1fr 60px 1fr;
+    gap: 0; margin-bottom: 4rem; align-items: center;
+  }
+  .tl-left { text-align: right; padding-right: 3rem; }
+  .tl-right { text-align: left; padding-left: 3rem; }
+  .tl-empty { }
+  .tl-dot {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto; font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; color: var(--accent);
+    box-shadow: 0 0 20px rgba(0,229,255,.3);
+    transition: all .3s;
+  }
+  .tl-item:hover .tl-dot {
+    background: var(--accent); color: #000;
+    box-shadow: 0 0 40px rgba(0,229,255,.6);
+  }
+  .tl-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1.8rem; transition: all .35s;
+  }
+  .tl-card:hover { border-color: var(--accent); transform: scale(1.02); }
+  .tl-step { font-size: .6rem; color: var(--accent2); letter-spacing: 3px; margin-bottom: .5rem; }
+  .tl-title { font-family: 'Cormorant Garamond',serif; font-size: 1.3rem; margin-bottom: .6rem; }
+  .tl-desc { font-size: .78rem; color: var(--muted); line-height: 1.7; }
 
-    .card-premium:hover {
-      border-color: #c8aa88;
-      background: #fffdf9;
-    }
+  /* ── PH SCALE ── */
+  .ph-section { background: var(--bg); }
+  .ph-scale-container { margin-top: 4rem; }
+  .ph-bar {
+    height: 50px; border-radius: 0;
+    background: linear-gradient(90deg,
+      #ff2200, #ff5500, #ff8800, #ffcc00,
+      #aaff00, #00ff88, #00eeff, #0088ff,
+      #0044ff, #4400ff, #8800cc, #cc0099, #ff0066, #cc0033
+    );
+    position: relative; margin: 2rem 0;
+    box-shadow: 0 0 30px rgba(0,229,255,.2);
+  }
+  .ph-labels {
+    display: flex; justify-content: space-between;
+    font-size: .6rem; color: var(--muted); letter-spacing: 1px;
+    padding: 0 .2rem;
+  }
+  .ph-products-row {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .ph-product {
+    text-align: center; padding: 1.5rem 1rem;
+    background: var(--card); border: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .ph-product:hover { transform: translateY(-5px); border-color: var(--accent); }
+  .ph-emoji { font-size: 2rem; display: block; margin-bottom: .5rem; }
+  .ph-name { font-size: .65rem; color: var(--text); margin-bottom: .3rem; }
+  .ph-value {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+  }
+  .ph-acid { color: #ff5500; }
+  .ph-neutral { color: #00ff88; }
+  .ph-base { color: #0088ff; }
 
-    .badge {
-      background: #f1e7db;
-      color: #5a402c;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 0.25rem 0.9rem;
-      border-radius: 30px;
-      letter-spacing: 0.5px;
-      display: inline-block;
-      margin-bottom: 0.9rem;
-    }
+  /* ── SURFACTANTS ── */
+  .surfactants-section { background: var(--surface); }
+  .surfactant-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .surf-card {
+    padding: 2rem; background: var(--card); border: 1px solid var(--border);
+    text-align: center; transition: all .35s; position: relative; overflow: hidden;
+  }
+  .surf-card::before {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+    transition: height .3s;
+  }
+  .surf-card.anionic::before { background: var(--accent); }
+  .surf-card.cationic::before { background: var(--accent2); }
+  .surf-card.nonionic::before { background: var(--gold); }
+  .surf-card.amphoteric::before { background: var(--accent3); }
+  .surf-card:hover::before { height: 6px; }
+  .surf-card:hover { transform: translateY(-6px); }
+  .surf-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .surf-type { font-size: .6rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: .4rem; }
+  .surf-card.anionic .surf-type { color: var(--accent); }
+  .surf-card.cationic .surf-type { color: var(--accent2); }
+  .surf-card.nonionic .surf-type { color: var(--gold); }
+  .surf-card.amphoteric .surf-type { color: var(--accent3); }
+  .surf-name { font-family: 'Cormorant Garamond',serif; font-size: 1.3rem; margin-bottom: .7rem; }
+  .surf-desc { font-size: .72rem; color: var(--muted); line-height: 1.7; }
+  .surf-example {
+    margin-top: 1rem; padding: .5rem; background: rgba(0,0,0,.3);
+    font-size: .6rem; color: var(--muted); letter-spacing: 1px;
+  }
 
-    .list-black {
-      background: #faf7f2;
-      border-left: 4px solid #b1895c;
-      border-radius: 1.5rem;
-      padding: 1.3rem 1.5rem;
-      margin: 2rem 0 1.8rem;
-    }
+  /* ── SAFETY ── */
+  .safety-section { background: var(--bg); }
+  .safety-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 4rem;
+  }
+  .safety-card {
+    padding: 2.5rem; border: 1px solid var(--border); background: var(--card);
+    position: relative; overflow: hidden; transition: all .35s;
+  }
+  .safety-card:hover { border-color: var(--accent3); box-shadow: 0 0 30px rgba(255,107,53,.1); }
+  .safety-icon-big { font-size: 3rem; margin-bottom: 1.2rem; display: block; }
+  .safety-title { font-family: 'Cormorant Garamond',serif; font-size: 1.4rem; margin-bottom: .8rem; }
+  .safety-text { font-size: .78rem; color: var(--muted); line-height: 1.8; }
+  .safety-list { margin-top: 1rem; list-style: none; }
+  .safety-list li {
+    font-size: .75rem; color: var(--muted); padding: .4rem 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 1rem; position: relative;
+  }
+  .safety-list li::before { content:'›'; position:absolute; left:0; color:var(--accent); }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
+  /* ── FACT CARDS ── */
+  .facts-section { background: var(--surface); }
+  .facts-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 4rem;
+  }
+  .fact-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 2rem; transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .fact-card::before {
+    content: '"'; position: absolute; top: -1rem; left: 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; color: rgba(0,229,255,.05);
+    line-height: 1; pointer-events: none;
+  }
+  .fact-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .fact-num { font-family: 'Bebas Neue',sans-serif; font-size: 1rem; color: var(--accent); margin-bottom: .5rem; }
+  .fact-text { font-family: 'Cormorant Garamond',serif; font-size: 1.1rem; line-height: 1.7; color: var(--text); }
+  .fact-source { margin-top: 1rem; font-size: .6rem; color: var(--muted); letter-spacing: 2px; }
 
-    th {
-      text-align: left;
-      font-weight: 700;
-      color: #5b3f2b;
-      padding: 0.7rem 0.3rem;
-      border-bottom: 2px solid #dccbbc;
-    }
+  /* ── ANIMATED BUBBLES ── */
+  .bubbles-section { background: var(--bg); padding: 5rem 3rem; position: relative; overflow: hidden; min-height: 300px; }
+  .bubble-wrap { position: relative; height: 200px; }
+  .bubble {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(0,229,255,.3);
+    background: radial-gradient(circle at 30% 30%, rgba(0,229,255,.08), transparent);
+    animation: bubbleRise linear infinite;
+  }
+  @keyframes bubbleRise {
+    0% { transform: translateY(200px) translateX(0) scale(.5); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: .8; }
+    100% { transform: translateY(-50px) translateX(var(--drift, 30px)) scale(1); opacity: 0; }
+  }
 
-    td {
-      padding: 0.6rem 0.3rem;
-      border-bottom: 1px solid #ede0d2;
-      color: #3e3329;
-    }
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 4rem 3rem 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem; margin-bottom: 3rem;
+  }
+  .footer-brand .nav-logo { font-size: 2rem; display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: .75rem; color: var(--muted); line-height: 1.7; }
+  .footer-col h4 { font-size: .65rem; letter-spacing: 3px; color: var(--accent); margin-bottom: 1.2rem; text-transform: uppercase; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: .6rem; }
+  .footer-col a { text-decoration: none; font-size: .78rem; color: var(--muted); transition: color .2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .65rem; color: var(--muted);
+  }
+  .footer-bottom span { color: var(--accent); }
 
-    .safe-alternatives {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin-top: 1.2rem;
-    }
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
 
-    .alt-tag {
-      background: #e7dbcc;
-      padding: 0.5rem 1.2rem;
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      color: #3b2e1f;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
+  /* ── LOADING SCREEN ── */
+  .loader {
+    position: fixed; inset: 0; z-index: 9998;
+    background: var(--bg); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2rem;
+    transition: opacity .8s, visibility .8s;
+  }
+  .loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .loader-logo {
+    font-family: 'Bebas Neue',sans-serif; font-size: 3rem; letter-spacing: 6px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: pulse 1s ease infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.5;} }
+  .loader-bar {
+    width: 200px; height: 2px; background: rgba(0,229,255,.1);
+    position: relative; overflow: hidden;
+  }
+  .loader-bar::after {
+    content:''; position:absolute;top:0;left:-100%;width:100%;height:100%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: loaderSweep 1.2s ease infinite;
+  }
+  @keyframes loaderSweep { 0%{left:-100%;} 100%{left:100%;} }
+  .loader-text { font-size: .65rem; color: var(--muted); letter-spacing: 3px; }
 
-    .footer-note {
-      margin-top: 3rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid #e2cfbc;
-      padding-top: 1.8rem;
-      color: #5f5342;
-      font-weight: 500;
-      font-size: 0.9rem;
-    }
+  /* ── GLITCH ── */
+  .glitch { position: relative; }
+  .glitch::before,.glitch::after {
+    content: attr(data-text);
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    font-family: inherit; font-size: inherit; font-weight: inherit;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .glitch::before { left: 2px; text-shadow: -2px 0 var(--accent2); animation: glitch1 4s infinite; clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); }
+  .glitch::after { left: -2px; text-shadow: 2px 0 var(--accent); animation: glitch2 4s infinite; clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); }
+  @keyframes glitch1 { 0%,90%,100%{opacity:0;transform:translateX(0);} 92%{opacity:.6;transform:translateX(-3px);} 95%{opacity:0;transform:translateX(3px);} }
+  @keyframes glitch2 { 0%,88%,100%{opacity:0;transform:translateX(0);} 91%{opacity:.6;transform:translateX(3px);} 94%{opacity:0;transform:translateX(-3px);} }
 
-    i {
-      color: #aa7d54;
-    }
-
-    .reaction-box {
-      background: #f6efe8;
-      border-radius: 1.5rem;
-      padding: 1.3rem;
-      font-family: monospace;
-      font-weight: 500;
-      margin: 1rem 0;
-    }
-  </style>
+  /* ── RESPONSIVE ── */
+  @media(max-width:1024px) {
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .surfactant-grid { grid-template-columns: 1fr 1fr; }
+    .ph-products-row { grid-template-columns: repeat(4, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(3) { border-top: 1px solid var(--border); }
+  }
+  @media(max-width:768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .chem-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .reactions-grid { grid-template-columns: 1fr; }
+    .safety-grid { grid-template-columns: 1fr; }
+    .facts-grid { grid-template-columns: 1fr; }
+    .surfactant-grid { grid-template-columns: 1fr 1fr; }
+    .ph-products-row { grid-template-columns: repeat(3, 1fr); }
+    .timeline::before { left: 25px; }
+    .tl-item { grid-template-columns: 50px 1fr; }
+    .tl-left { display: none; }
+    .tl-right { padding-left: 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .elements-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
 </head>
 <body>
-  <div class="premium-container">
-    
-    <!-- Header cu titlu și statistică rapidă -->
-    <div class="title-section">
-      <h1>CHIMIA &<br>FIZIOLOGIA PIELII</h1>
-      <div class="subtitle-stats">
-        <i class="fas fa-shield-alt"></i> 
-        <span>Barieră complexă • Date esențiale</span>
-      </div>
-    </div>
 
-    <!-- Statistici numerice rapide -->
-    <div class="grid-stats">
-      <div class="stat-card">
-        <i class="fas fa-percent stat-icon"></i>
-        <span class="stat-value">60%</span>
-        <span class="stat-label">Absorbție cutanată</span>
-      </div>
-      <div class="stat-card">
-        <i class="fas fa-flask stat-icon"></i>
-        <span class="stat-value">4.5–5.5</span>
-        <span class="stat-label">pH optim</span>
-      </div>
-      <div class="stat-card">
-        <i class="fas fa-clock stat-icon"></i>
-        <span class="stat-value">2h</span>
-        <span class="stat-label">Reaplicare SPF</span>
-      </div>
-      <div class="stat-card">
-        <i class="fas fa-bacteria stat-icon"></i>
-        <span class="stat-value">Miliarde</span>
-        <span class="stat-label">Microorganisme benefice</span>
-      </div>
-    </div>
+<!-- CURSOR -->
+<div class="cursor">
+  <div class="cursor-ring"></div>
+  <div class="cursor-dot"></div>
+</div>
 
-    <!-- Bariera cutanată + pH -->
-    <div class="ph-scale-section">
-      <div class="ph-bar-container">
-        <div class="ph-labels">
-          <span>ACID</span><span>NEUTRU</span><span>BAZIC</span>
-        </div>
-        <div class="ph-track">
-          <div class="ph-marker">4.5 – 5.5</div>
-        </div>
-        <div style="display: flex; justify-content: space-between; font-size:0.7rem; color:#5f4b32;">
-          <span>0</span><span>3</span><span>7</span><span>10</span><span>14</span>
-        </div>
-      </div>
-      <div class="ph-desc">
-        <strong>Manteaua acidă</strong> • pH ușor acid menține flora benefică și protejează împotriva patogenilor.
-      </div>
-    </div>
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo">ChemPure</div>
+  <div class="loader-bar"></div>
+  <div class="loader-text">Inițializare laborator…</div>
+</div>
 
-    <!-- Surfactanți agresivi și efecte -->
-    <div class="ingredients-grid">
-      <div class="card-premium">
-        <span class="badge"><i class="fas fa-exclamation-triangle"></i> SURFACTANT AGRESIV</span>
-        <h3 style="font-size:1.5rem; margin-bottom:0.5rem;">SLS</h3>
-        <p style="font-weight:500;">Sodium Lauryl Sulfate</p>
-        <div style="margin-top:1rem; font-size:0.9rem;">
-          <p><i class="fas fa-times-circle" style="color:#b1654a;"></i> Denaturare proteică</p>
-          <p><i class="fas fa-times-circle" style="color:#b1654a;"></i> Deteriorează bariera lipidică</p>
-          <p><i class="fas fa-times-circle" style="color:#b1654a;"></i> Crește pierderea de apă</p>
-          <p><i class="fas fa-times-circle" style="color:#b1654a;"></i> Iritații & uscăciune</p>
-        </div>
-      </div>
-      <div class="card-premium">
-        <span class="badge"><i class="fas fa-radiation"></i> DISRUPTORI ENDOCRINI</span>
-        <h3 style="font-size:1.5rem; margin-bottom:0.3rem;">Parabeni</h3>
-        <p style="font-weight:500;">Esteri ai acidului p-hidroxibenzoic</p>
-        <div style="margin-top:0.8rem;">
-          <p>• Activitate estrogenică slabă</p>
-          <p>• Posibil impact asupra fertilității</p>
-          <p>• Risc la expunere cronică</p>
-        </div>
-      </div>
-    </div>
+<!-- BG -->
+<div class="bg-grid"></div>
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+<canvas id="particles"></canvas>
 
-    <!-- Microbiom și protecție solară -->
-    <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; margin: 1.8rem 0;">
-      <div style="flex:1; min-width:200px;">
-        <h3 style="display:flex; align-items:center; gap:0.5rem;"><i class="fas fa-microscope"></i> Microbiomul pielii</h3>
-        <p>Miliarde de microorganisme benefice. Dezechilibrele pot cauza acnee, dermatite, inflamații.</p>
-      </div>
-      <div style="flex:1; min-width:200px;">
-        <h3 style="display:flex; align-items:center; gap:0.5rem;"><i class="fas fa-sun"></i> Protecție solară</h3>
-        <p><strong>Filtre chimice:</strong> Oxibenzonă, Octinoxat, Avobenzonă. Transformă UV în căldură.<br>SPF = protecție UVB; reaplicare la 2 ore.</p>
-      </div>
-    </div>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ChemPure</div>
+  <ul class="nav-links">
+    <li><a href="#chimie">Chimie</a></li>
+    <li><a href="#produse">Produse</a></li>
+    <li><a href="#reactii">Reacții</a></li>
+    <li><a href="#ingrediente">Ingrediente</a></li>
+    <li><a href="#ph">pH</a></li>
+    <li><a href="#siguranta">Siguranță</a></li>
+  </ul>
+</nav>
 
-    <!-- Lista neagră - tabel premium -->
-    <div class="list-black">
-      <h2 style="display:flex; align-items:center; gap:0.6rem; margin-bottom:1.2rem;"><i class="fas fa-skull-crosswalk" style="color:#8b5a3c;"></i> LISTA NEAGRĂ – SUBSTANȚE DE EVITAT</h2>
-      <div style="overflow-x: auto;">
-        <table>
-          <thead>
-             <tr><th>Substanță</th><th>Clasă chimică</th><th>Efecte potențiale</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Sodium Lauryl Sulfate</td><td>Surfactant anionici</td><td>Iritații, perturbarea barierei</td></tr>
-            <tr><td>Parabeni (methyl, propyl)</td><td>Esteri p-hidroxibenzoic</td><td>Disruptori endocrini, alergeni</td></tr>
-            <tr><td>Oxybenzone</td><td>Filtru chimic UV</td><td>Disruptori endocrini, alergen</td></tr>
-            <tr><td>Formaldehide (DMDM Hydantoin)</td><td>Conservant</td><td>Alergen puternic, iritații</td></tr>
-            <tr><td>Triclosan</td><td>Antimicrobian</td><td>Disruptor endocrin, rezistență bacteriană</td></tr>
-            <tr><td>Flutalati</td><td>Plastifiant</td><td>Afectează sistemul reproducător</td></tr>
-            <tr><td>Alchilfenoli (Nonylphenol)</td><td>Surfactant industrial</td><td>Toxicitate hormonală, poluanți</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Alternative sigure -->
-    <div style="margin: 2rem 0 1.2rem;">
-      <h3 style="display:flex; align-items:center; gap:0.6rem;"><i class="fas fa-leaf"></i> ALTERNATIVE SIGURE</h3>
-      <div class="safe-alternatives">
-        <span class="alt-tag"><i class="fas fa-check-circle"></i> Coco-Glucoside</span>
-        <span class="alt-tag"><i class="fas fa-check-circle"></i> Zinc Oxide (ZnO)</span>
-        <span class="alt-tag"><i class="fas fa-check-circle"></i> Acid Hialuronic</span>
-        <span class="alt-tag"><i class="fas fa-check-circle"></i> Extract de Mușețel</span>
-        <span class="alt-tag"><i class="fas fa-check-circle"></i> Aloe Vera</span>
-        <span class="alt-tag"><i class="fas fa-check-circle"></i> Vitamina E</span>
-        <span class="alt-tag"><i class="fas fa-check-circle"></i> Centella Asiatica</span>
-      </div>
-    </div>
-
-    <!-- Procese chimice importante -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
-      <div class="card-premium" style="background:#fdfaf6;">
-        <h4><i class="fas fa-fire"></i> OXIDARE</h4>
-        <div class="reaction-box">R• + O₂ → ROO•</div>
-        <p style="font-size:0.85rem;">Radicali liberi oxidează lipide, îmbătrânire prematură.</p>
-      </div>
-      <div class="card-premium" style="background:#fdfaf6;">
-        <h4><i class="fas fa-tint"></i> HIDROLIZĂ</h4>
-        <div class="reaction-box">R-COOR' + H₂O → R-COOH + R'-OH</div>
-        <p style="font-size:0.85rem;">Apa descompune anumite substanțe chimice.</p>
-      </div>
-      <div class="card-premium" style="background:#fdfaf6;">
-        <h4><i class="fas fa-dna"></i> DENATURARE PROTEICĂ</h4>
-        <div class="reaction-box">Proteină nativă → desfășurată</div>
-        <p style="font-size:0.85rem;">Surfactanții agresivi distrug structura proteinelor.</p>
-      </div>
-    </div>
-
-    <!-- Concluzie și citat -->
-    <div style="background: #f3ede5; border-radius: 2rem; padding: 1.8rem; margin: 2.5rem 0 0.8rem; text-align: center;">
-      <p style="font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 600; color: #3a2e22;">INFORMAȚIE • ALEGERI • PROTECȚIE</p>
-      <p style="font-weight: 500; margin-top: 0.4rem;">= PIELE SĂNĂTOASĂ!</p>
-    </div>
-
-    <div class="footer-note">
-      <span><i class="far fa-clock"></i> Știați că? Pielea absoarbe până la 60% din ce aplicăm.</span>
-      <span><i class="fas fa-book-open"></i> Surse: WHO, J. Cosmetic Dermatology, Handbook of Cosmetic Science</span>
-      <span><strong>CITIȚI ETICHETA!</strong> <i class="fas fa-tag"></i></span>
-    </div>
-
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">⚗️ Știința din spatele curățeniei</div>
+    <h1 class="hero-title">
+      <span class="line1">Chimia</span>
+      <span class="line2 glitch" data-text="Igienei">Igienei</span>
+    </h1>
+    <p class="hero-sub">
+      Fiecare produs de igienă este un laborator miniaturizat — molecule care luptă cu bacteriile,
+      surfactanți care captează grăsimile, enzime care descompun murdăria. Descoperă știința invizibilă.
+    </p>
+    <div class="hero-cta">
+  <a href="#chimie" class="btn btn-primary">Explorează</a>
+  <a href="#reactii" class="btn btn-outline">Reacții chimice</a>
+</div>
   </div>
+
+  <!-- Molecule SVG -->
+  <div class="molecule-visual">
+    <svg viewBox="0 0 200 200" fill="none" stroke="rgba(0,229,255,0.8)" stroke-width="1.5">
+      <circle cx="100" cy="100" r="15" fill="rgba(0,229,255,0.2)"/>
+      <circle cx="50" cy="60" r="10" fill="rgba(123,47,255,0.2)"/>
+      <circle cx="150" cy="60" r="10" fill="rgba(123,47,255,0.2)"/>
+      <circle cx="50" cy="140" r="10" fill="rgba(255,107,53,0.2)"/>
+      <circle cx="150" cy="140" r="10" fill="rgba(255,107,53,0.2)"/>
+      <circle cx="100" cy="30" r="8" fill="rgba(201,168,76,0.2)"/>
+      <circle cx="100" cy="170" r="8" fill="rgba(201,168,76,0.2)"/>
+      <line x1="100" y1="100" x2="50" y2="60"/>
+      <line x1="100" y1="100" x2="150" y2="60"/>
+      <line x1="100" y1="100" x2="50" y2="140"/>
+      <line x1="100" y1="100" x2="150" y2="140"/>
+      <line x1="100" y1="100" x2="100" y2="30"/>
+      <line x1="100" y1="100" x2="100" y2="170"/>
+      <line x1="50" y1="60" x2="150" y2="60" stroke-dasharray="4"/>
+      <line x1="50" y1="140" x2="150" y2="140" stroke-dasharray="4"/>
+    </svg>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <span class="stat-num" data-target="500">0</span>
+    <div class="stat-desc">Compuși chimici activi în uz</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="99">0</span>
+    <div class="stat-desc">% bacterii eliminate cu dezinfectanți</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="7">0</span>
+    <div class="stat-desc">pH neutru al pielii sănătoase</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-target="3000">0</span>
+    <div class="stat-desc">Ani de chimie a săpunului</div>
+  </div>
+</div>
+
+<!-- CHIMIE INTRO -->
+<section id="chimie" class="chem-intro">
+  <div class="section-label">01 — Fundamente</div>
+  <h2 class="section-title">Ce este<br>Chimia Igienei?</h2>
+  <div class="divider"></div>
+
+  <div class="chem-grid">
+    <div class="chem-text reveal-left">
+      <p>Chimia igienei studiază <span>compușii chimici</span> folosiți pentru curățare, dezinfecție și îngrijire personală. Fiecare produs pe care îl folosim zilnic — de la săpun la șampon — este rezultatul unor reacții chimice complexe atent calibrate.</p>
+      <p>La baza curățeniei stau <span>surfactanții</span> (agenți de suprafață), moleculele cu o extremitate hidrofobă (care atrage grăsimile) și o extremitate hidrofilă (care atrage apa). Aceștia formează <span>micelii</span> — structuri sferice care captează murdăria și o elimină cu apa.</p>
+      <p>Dezinfectanții acționează prin <span>denaturarea proteinelor</span> bacteriene sau prin perturbarea membranei celulare microbiene. Concentrația, pH-ul și temperatura determină eficacitatea antimicrobiană.</p>
+    </div>
+    <div class="reveal-right">
+      <div class="elements-grid">
+        <div class="element-card"><div class="el-num">1</div><div class="el-symbol">H</div><div class="el-name">Hidrogen</div><div class="el-mass">1.008</div><div class="el-role">Apă / pH</div></div>
+        <div class="element-card"><div class="el-num">8</div><div class="el-symbol">O</div><div class="el-name">Oxigen</div><div class="el-mass">15.999</div><div class="el-role">Oxidare</div></div>
+        <div class="element-card"><div class="el-num">11</div><div class="el-symbol">Na</div><div class="el-name">Sodiu</div><div class="el-mass">22.990</div><div class="el-role">Săpun</div></div>
+        <div class="element-card"><div class="el-num">17</div><div class="el-symbol">Cl</div><div class="el-name">Clor</div><div class="el-mass">35.453</div><div class="el-role">Dezinfecție</div></div>
+        <div class="element-card"><div class="el-num">6</div><div class="el-symbol">C</div><div class="el-name">Carbon</div><div class="el-mass">12.011</div><div class="el-role">Organic</div></div>
+        <div class="element-card"><div class="el-num">7</div><div class="el-symbol">N</div><div class="el-name">Azot</div><div class="el-mass">14.007</div><div class="el-role">Proteine</div></div>
+        <div class="element-card"><div class="el-num">15</div><div class="el-symbol">P</div><div class="el-name">Fosfor</div><div class="el-mass">30.974</div><div class="el-role">Detergenți</div></div>
+        <div class="element-card"><div class="el-num">16</div><div class="el-symbol">S</div><div class="el-name">Sulf</div><div class="el-mass">32.065</div><div class="el-role">Keratin</div></div>
+        <div class="element-card"><div class="el-num">19</div><div class="el-symbol">K</div><div class="el-name">Potasiu</div><div class="el-mass">39.098</div><div class="el-role">Săpun moale</div></div>
+        <div class="element-card"><div class="el-num">20</div><div class="el-symbol">Ca</div><div class="el-name">Calciu</div><div class="el-mass">40.078</div><div class="el-role">Duritate apă</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUSE -->
+<section id="produse" class="products-section">
+  <div class="section-label">02 — Produse</div>
+  <h2 class="section-title">Produse de Igienă<br>& Compoziția lor</h2>
+  <div class="divider"></div>
+  <p class="section-intro">Fiecare produs de igienă este o formulă chimică precisă. Iată cele mai importante categorii și compușii lor activi.</p>
+
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-icon pi-blue"><div class="product-emoji">🧼</div></div>
+      <div class="product-body">
+        <div class="product-cat">Curățare de bază</div>
+        <div class="product-name">Săpun & Detergent</div>
+        <div class="product-desc">Săpunul este sarea unui acid gras obținut prin saponificarea grăsimilor cu NaOH sau KOH. Detergenții sintetici (syndets) conțin surfactanți sulfatați care funcționează la orice duritate a apei. Formula generală: R-COONa (palmitat, stearat, oletat de sodiu).</div>
+        <div class="product-tags">
+          <span class="tag">NaOH</span><span class="tag">Surfactanți</span>
+          <span class="tag">Saponificare</span><span class="tag">SLS/SLES</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-purple"><div class="product-emoji">🧴</div></div>
+      <div class="product-body">
+        <div class="product-cat">Îngrijire capilară</div>
+        <div class="product-name">Șampon & Balsam</div>
+        <div class="product-desc">Șampoanele combină surfactanți anionici (SLES, SLS) cu agenți de condiționare. Balsamul conține agenți cationici (cloruri de cetrimoniu) care formează o peliculă protectoare pe fir. Sifonele de silicon (dimeticon, ciclometicon) adaugă luciu și mataselă.</div>
+        <div class="product-tags">
+          <span class="tag">SLES</span><span class="tag">Dimeticon</span>
+          <span class="tag">Panthenol</span><span class="tag">Keratina</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-orange"><div class="product-emoji">🪥</div></div>
+      <div class="product-body">
+        <div class="product-cat">Igienă orală</div>
+        <div class="product-name">Pastă de dinți</div>
+        <div class="product-desc">Conține abrazivi (CaCO₃, silice), fluor (NaF, MFP), surfactanți (SLS), umectanți (sorbitol, glicerină), agenți antimicrobieni (triclosan, clorhexidina) și aromatizanți (mentol). Fluorura remineralizează smalțul la pH &lt; 5.5.</div>
+        <div class="product-tags">
+          <span class="tag">NaF</span><span class="tag">CaCO₃</span>
+          <span class="tag">Sorbitol</span><span class="tag">SiO₂</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-blue"><div class="product-emoji">🧪</div></div>
+      <div class="product-body">
+        <div class="product-cat">Dezinfecție</div>
+        <div class="product-name">Alcool & Antiseptice</div>
+        <div class="product-desc">Etanolul 70% denaturează proteinele bacteriene și solubilizează membranele lipidice. H₂O₂ 3% eliberează radicali liberi de oxigen. Clorhexidina perturbă integritatea membranei celulare microbiene cu spectru larg.</div>
+        <div class="product-tags">
+          <span class="tag">C₂H₅OH</span><span class="tag">H₂O₂</span>
+          <span class="tag">Clorhexidina</span><span class="tag">Betadina</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-purple"><div class="product-emoji">🌸</div></div>
+      <div class="product-body">
+        <div class="product-cat">Protecție piele</div>
+        <div class="product-name">Cremă & Loțiune</div>
+        <div class="product-desc">Emulsii apă-în-ulei sau ulei-în-apă stabilizate cu emulgatori (cetostearul, polisorbați). Conțin umectanți (acid hialuronic, glicerină), oclusivi (vaselina, cear) și emolienti (uleiuri vegetale). FPS blochează UV-A/UV-B cu filtre organice sau minerale (ZnO, TiO₂).</div>
+        <div class="product-tags">
+          <span class="tag">HA</span><span class="tag">Glicerină</span>
+          <span class="tag">ZnO</span><span class="tag">Ceramide</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="product-icon pi-orange"><div class="product-emoji">🫧</div></div>
+      <div class="product-body">
+        <div class="product-cat">Curățare suprafețe</div>
+        <div class="product-name">Detergenți Casnici</div>
+        <div class="product-desc">Combină surfactanți cu agenți de construcție (carbonat de sodiu, EDTA) care cheleaza ionii de calciu și magneziu din apa dură. Enzimele (proteaze, lipaze, amilaze) descompun pete biologice. Agenții de albire (perborat de sodiu, ClO⁻) oxidează compușii cromofori.</div>
+        <div class="product-tags">
+          <span class="tag">Na₂CO₃</span><span class="tag">EDTA</span>
+          <span class="tag">Enzime</span><span class="tag">NaClO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REACTII -->
+<section id="reactii" class="reactions-section">
+  <div class="section-label">03 — Chimie aplicată</div>
+  <h2 class="section-title">Reacții Chimice<br>Fundamentale</h2>
+  <div class="divider"></div>
+
+  <div class="reactions-grid">
+    <div class="reaction-card reveal">
+      <div class="react-title">Saponificarea</div>
+      <div class="formula">
+        CH<sub>2</sub>(OOCR) + 3NaOH → C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub> + 3RCOONa
+      </div>
+      <div class="react-desc">Trigliceridele (grăsimile) reacționează cu hidroxidul de sodiu în condiții bazice pentru a produce glicerină și săruri ale acizilor grași (săpun). Reacția este exotermă și ireversibilă la temperaturi ridicate.</div>
+      <div class="react-note">⚗ Baza chimiei săpunului — utilizată de 3000 de ani</div>
+    </div>
+
+    <div class="reaction-card reveal">
+      <div class="react-title">Neutralizarea acido-bazică</div>
+      <div class="formula">
+        HCl + NaOH → NaCl + H<sub>2</sub>O
+      </div>
+      <div class="react-desc">Produsele de igienă sunt formulate la un pH specific. Neutralizarea menține echilibrul acido-bazic al produsului final. Tamponii (acizi și bazele conjugate) mențin pH-ul stabil în prezența contaminanților.</div>
+      <div class="react-note">⚗ Esența formulărilor cu pH controlat</div>
+    </div>
+
+    <div class="reaction-card reveal">
+      <div class="react-title">Acțiunea antimicrobiană</div>
+      <div class="formula">
+        C<sub>2</sub>H<sub>5</sub>OH + H<sub>2</sub>O → Denaturare proteine bacteriene
+      </div>
+      <div class="react-desc">Etanolul la concentrație 70% este mai eficient decât alcoolul 100%, deoarece apa facilitează penetrarea în celulă. Mecanismul implică desfășurarea (denaturarea) proteinelor esențiale și dizolvarea membranei lipidice bacteriene.</div>
+      <div class="react-note">⚗ Concentrația optimă pentru eficacitate maximă</div>
+    </div>
+
+    <div class="reaction-card reveal">
+      <div class="react-title">Formarea micelelor</div>
+      <div class="formula">
+        nSurfactant → Micelă (cap hidrofil + coadă hidrofobă)
+      </div>
+      <div class="react-desc">Deasupra concentrației micelare critice (CMC), surfactanții se autoasamblează în micelele sferice. Cozile hidrofobe captează particulele de grăsime și murdărie; capetele hidrofile permit solubilizarea în apă și eliminarea prin clătire.</div>
+      <div class="react-note">⚗ Mecanismul fundamental al curățării</div>
+    </div>
+
+    <div class="reaction-card reveal">
+      <div class="react-title">Oxidarea cu peroxid</div>
+      <div class="formula">
+        H<sub>2</sub>O<sub>2</sub> → H<sub>2</sub>O + [O] (radical liber)
+      </div>
+      <div class="react-desc">Peroxidul de hidrogen se descompune eliberând oxigen atomic reactiv. Acesta oxidează pigmenții și moleculele organice, producând efecte de albire și dezinfecție. Catalaza bacteriană poate inhiba acest mecanism.</div>
+      <div class="react-note">⚗ Folosit în produse dentare și dezinfectanți</div>
+    </div>
+
+    <div class="reaction-card reveal">
+      <div class="react-title">Complexarea ionică (EDTA)</div>
+      <div class="formula">
+        Ca²⁺ + EDTA⁴⁻ → [Ca(EDTA)]²⁻ (complex stabil)
+      </div>
+      <div class="react-desc">EDTA (acid etilendiaminetetraacetic) cheleaza ionii de calciu și magneziu care cauzează duritatea apei. Prin eliminarea lor, surfactanții devin mai eficienți și nu se precipită ca săruri insolubile (zăpada de săpun).</div>
+      <div class="react-note">⚗ Agent de chelare esențial în detergenți</div>
+    </div>
+  </div>
+</section>
+
+<!-- INGREDIENTE TABLE -->
+<section id="ingrediente" class="ingredients-section">
+  <div class="section-label">04 — Compendiu</div>
+  <h2 class="section-title">Ingrediente Comune<br>& Rolul Lor</h2>
+  <div class="divider"></div>
+
+  <div class="table-wrapper reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>Ingredient</th>
+          <th>Formula / Abreviere</th>
+          <th>Categorie</th>
+          <th>Funcție principală</th>
+          <th>Produse tipice</th>
+          <th>Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Lauril sulfat de sodiu</td><td>SLS / C₁₂H₂₅SO₄Na</td><td>Surfactant anionic</td><td>Spumare, curățare</td><td>Șampoane, pastă de dinți</td><td><span class="badge badge-caution">Prudență</span></td></tr>
+        <tr><td>Laureth sulfat de sodiu</td><td>SLES</td><td>Surfactant anionic</td><td>Spumare blândă</td><td>Geluri de duș, șampoane</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Glicerină</td><td>C₃H₈O₃</td><td>Humectant</td><td>Hidratare, retenție apă</td><td>Creme, săpun</td><td><span class="badge badge-natural">Natural</span></td></tr>
+        <tr><td>Acid hialuronic</td><td>HA / (C₁₄H₂₁NO₁₁)ₙ</td><td>Umectant</td><td>Hidratare profundă</td><td>Seruri, creme anti-îmbătrânire</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Etanol</td><td>C₂H₅OH</td><td>Dezinfectant</td><td>Antimicrobian</td><td>Gel antibacterian, aftershave</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Fluorura de sodiu</td><td>NaF</td><td>Agent activ</td><td>Remineralizarea smalțului</td><td>Pastă de dinți, apă de gură</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Triclosan</td><td>C₁₂H₇Cl₃O₂</td><td>Antimicrobian</td><td>Inhibare bacterii</td><td>Săpun antibacterian</td><td><span class="badge badge-caution">Regulat</span></td></tr>
+        <tr><td>Dioxid de titan</td><td>TiO₂</td><td>Filtru UV / Pigment</td><td>Protecție solară, alb</td><td>SPF, pastă de dinți</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Peroxid de hidrogen</td><td>H₂O₂</td><td>Oxidant</td><td>Albire, dezinfecție</td><td>Dezinfectanți, albire dentară</td><td><span class="badge badge-caution">Prudență</span></td></tr>
+        <tr><td>Acid citric</td><td>C₆H₈O₇</td><td>Regulator pH</td><td>Acidifiere, chelatan</td><td>Produse de curățat, creme</td><td><span class="badge badge-natural">Natural</span></td></tr>
+        <tr><td>Clorura de benzalconiu</td><td>BZK</td><td>Dezinfectant cuaternar</td><td>Antimicrobian spectru larg</td><td>Dezinfectanți, șervețele</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Parabeni (metilparaben)</td><td>CH₃(C₆H₄)(OH)COO</td><td>Conservant</td><td>Prevenire contaminare microbiană</td><td>Creme, loțiuni</td><td><span class="badge badge-caution">Controversat</span></td></tr>
+        <tr><td>Aloe vera</td><td>Extract natural</td><td>Emollient / Soothing</td><td>Calmarea iritațiilor</td><td>Geluri, creme solare</td><td><span class="badge badge-natural">Natural</span></td></tr>
+        <tr><td>Niacinamidă</td><td>C₆H₆N₂O (Vit. B3)</td><td>Agent activ</td><td>Luminozitate, pori reduși</td><td>Seruri, creme față</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Acid salicilic</td><td>C₇H₆O₃</td><td>Keratolitic / BHA</td><td>Exfoliere, anti-acnee</td><td>Toner, cremă acnee</td><td><span class="badge badge-safe">Sigur</span></td></tr>
+        <tr><td>Carbonat de sodiu</td><td>Na₂CO₃</td><td>Builder / Alcalinizant</td><td>Creștere pH, emoliere calcit</td><td>Detergenți rufe</td><td><span class="badge badge-caution">Iritant</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SURFACTANTI -->
+<section class="surfactants-section">
+  <div class="section-label">05 — Tipologie</div>
+  <h2 class="section-title">Tipuri de<br>Surfactanți</h2>
+  <div class="divider"></div>
+  <p class="section-intro">Surfactanții sunt inima produselor de curățare. Clasificarea lor se bazează pe sarcina electrică a grupei hidrofile.</p>
+
+  <div class="surfactant-grid">
+    <div class="surf-card anionic reveal">
+      <span class="surf-icon">⊖</span>
+      <div class="surf-type">Anionici</div>
+      <div class="surf-name">Sarcină negativă</div>
+      <div class="surf-desc">Cei mai eficienți surfactanți de curățare. Sarcina negativă crează repulsie față de suprafețele cu aceeași sarcină, facilitând detașarea murdăriei. Sensibili la apa dură.</div>
+      <div class="surf-example">SLS, SLES, Savon (carboxilat)</div>
+    </div>
+    <div class="surf-card cationic reveal">
+      <span class="surf-icon">⊕</span>
+      <div class="surf-type">Cationici</div>
+      <div class="surf-name">Sarcină pozitivă</div>
+      <div class="surf-desc">Excelente proprietăți antimicrobiene și de condiționare. Se adsoarbe pe suprafețele cu sarcină negativă (păr, piele). Folosiți în balsamuri și dezinfectanți quaternari.</div>
+      <div class="surf-example">Clorura de cetrimoniu, BZK</div>
+    </div>
+    <div class="surf-card nonionic reveal">
+      <span class="surf-icon">○</span>
+      <div class="surf-type">Nonionici</div>
+      <div class="surf-name">Fără sarcină</div>
+      <div class="surf-desc">Blânzi cu pielea și ochii. Nu sunt influențați de duritatea apei sau de pH. Compatibili cu toți ceilalți surfactanți. Folosiți în formule pentru piele sensibilă și copii.</div>
+      <div class="surf-example">Polisorbat 20, Coco-glucozida</div>
+    </div>
+    <div class="surf-card amphoteric reveal">
+      <span class="surf-icon">⊕⊖</span>
+      <div class="surf-type">Amfoterici</div>
+      <div class="surf-name">Sarcină duală</div>
+      <div class="surf-desc">Comportament dependent de pH: anionici în mediu bazic, cationici în mediu acid. Extrem de blânzi. Reduceaza iritația cauzată de SLS. Esențiali în formule pentru ochi.</div>
+      <div class="surf-example">Cocamidopropil betaina, CAPB</div>
+    </div>
+  </div>
+</section>
+
+<!-- PH SCALE -->
+<section id="ph" class="ph-section">
+  <div class="section-label">06 — Scala pH</div>
+  <h2 class="section-title">Scala pH în<br>Produsele de Igienă</h2>
+  <div class="divider"></div>
+  <p class="section-intro">pH-ul (potențialul ionilor de hidrogen) determină caracterul acid sau bazic al unui produs. Pielea sănătoasă are pH 4.5–5.5 — ușor acidă.</p>
+
+  <div class="ph-scale-container reveal">
+    <div class="ph-bar" id="phBar"></div>
+    <div class="ph-labels">
+      <span>0 — Acid tare</span><span>3</span><span>4</span><span>5</span><span>6</span>
+      <span>7 — Neutru</span><span>8</span><span>9</span><span>10</span><span>11</span>
+      <span>12</span><span>13</span><span>14 — Bază tare</span>
+    </div>
+  </div>
+
+  <div class="ph-products-row">
+    <div class="ph-product reveal">
+      <span class="ph-emoji">🍋</span>
+      <div class="ph-name">Suc de lămâie</div>
+      <div class="ph-value ph-acid">2.0</div>
+    </div>
+    <div class="ph-product reveal">
+      <span class="ph-emoji">🧴</span>
+      <div class="ph-name">Toner facial</div>
+      <div class="ph-value ph-acid">4.5</div>
+    </div>
+    <div class="ph-product reveal">
+      <span class="ph-emoji">🫧</span>
+      <div class="ph-name">Gel de duș blând</div>
+      <div class="ph-value ph-acid">5.5</div>
+    </div>
+    <div class="ph-product reveal">
+      <span class="ph-emoji">💧</span>
+      <div class="ph-name">Apă pură</div>
+      <div class="ph-value ph-neutral">7.0</div>
+    </div>
+    <div class="ph-product reveal">
+      <span class="ph-emoji">🪥</span>
+      <div class="ph-name">Apă de gură</div>
+      <div class="ph-value ph-neutral">7.5</div>
+    </div>
+    <div class="ph-product reveal">
+      <span class="ph-emoji">🧼</span>
+      <div class="ph-name">Săpun clasic</div>
+      <div class="ph-value ph-base">9.0</div>
+    </div>
+    <div class="ph-product reveal">
+      <span class="ph-emoji">🧹</span>
+      <div class="ph-name">Detergent suprafețe</div>
+      <div class="ph-value ph-base">11.0</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS TIMELINE -->
+<section class="process-section">
+  <div class="section-label">07 — Fabricație</div>
+  <h2 class="section-title">Procesul de<br>Fabricare a Săpunului</h2>
+  <div class="divider"></div>
+
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-card">
+          <div class="tl-step">Pasul 01</div>
+          <div class="tl-title">Selectarea Materiei Prime</div>
+          <div class="tl-desc">Uleiuri vegetale (cocos, palmier, măsline) sau grăsimi animale (seu). Compoziția acizilor grași determină proprietățile finale: duritate, spumare, hidratare.</div>
+        </div>
+      </div>
+      <div class="tl-dot">01</div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot">02</div>
+      <div class="tl-right">
+        <div class="tl-card">
+          <div class="tl-step">Pasul 02</div>
+          <div class="tl-title">Saponificarea la Cald</div>
+          <div class="tl-desc">Uleiurile sunt încălzite la 60-80°C și amestecate cu soluție de NaOH. Temperatura accelerează reacția de saponificare. Ecuația stoechiometrică determină cantitatea exactă de leșie (NaOH).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-card">
+          <div class="tl-step">Pasul 03</div>
+          <div class="tl-title">Trasul (Trace)</div>
+          <div class="tl-desc">Amestecul atinge „trace" — stadiul în care este suficient de gros pentru a reține urme de pe suprafață. Acum se adaugă parfumuri esențiale, coloranți naturali și aditivi funcționali.</div>
+        </div>
+      </div>
+      <div class="tl-dot">03</div>
+      <div class="tl-empty"></div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-empty"></div>
+      <div class="tl-dot">04</div>
+      <div class="tl-right">
+        <div class="tl-card">
+          <div class="tl-step">Pasul 04</div>
+          <div class="tl-title">Turnare & Maturare</div>
+          <div class="tl-desc">Amestecul se toarnă în forme și se acoperă pentru a menține căldura (gel phase). Saponificarea completă durează 24-48 ore. Săpunul rece necesită 4-6 săptămâni de maturare pentru uscarea completă și creșterea durabilității.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-left">
+        <div class="tl-card">
+          <div class="tl-step">Pasul 05</div>
+          <div class="tl-title">Control calitate pH</div>
+          <div class="tl-desc">Testul fenolftaleinei sau pH-metrul verifică finalizarea saponificării. pH 9-10 este normal pentru săpun. Un pH &gt; 11 indică exces de leșie (lye heavy) — iritant pentru piele.</div>
+        </div>
+      </div>
+      <div class="tl-dot">05</div>
+      <div class="tl-empty"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGURANTA -->
+<section id="siguranta" class="safety-section">
+  <div class="section-label">08 — Siguranță</div>
+  <h2 class="section-title">Siguranța Chimică<br>& Reglementări</h2>
+  <div class="divider"></div>
+
+  <div class="safety-grid">
+    <div class="safety-card reveal">
+      <span class="safety-icon-big">⚠️</span>
+      <div class="safety-title">Substanțe de evitat</div>
+      <div class="safety-text">Reglementările UE (Regulamentul CE 1223/2009) interzic sau restricționează peste 1.300 de substanțe în produsele cosmetice.</div>
+      <ul class="safety-list">
+        <li>Parabeni (butilparaben, izobutil)</li>
+        <li>Formaldehida și liberatori</li>
+        <li>Triclosan (restricționat)</li>
+        <li>Microplastice sferice</li>
+        <li>Parfumuri alergene (26 declare)</li>
+        <li>Metale grele (plumb, mercur)</li>
+      </ul>
+    </div>
+
+    <div class="safety-card reveal">
+      <span class="safety-icon-big">🧪</span>
+      <div class="safety-title">Testare & Certificare</div>
+      <div class="safety-text">Produsele cosmetice din UE trebuie să fie evaluate de un cosmetolog calificat. Testele includ siguranța dermatologică, stabilitatea și eficacitatea antimicrobiană.</div>
+      <ul class="safety-list">
+        <li>Evaluare siguranță (Safety Assessment)</li>
+        <li>PIF (Product Information File)</li>
+        <li>CPNP — portal notificări UE</li>
+        <li>Testare dermatologică patch-test</li>
+        <li>Challenge test antimicrobian</li>
+        <li>Stabilitate la 40°C / 3 luni</li>
+      </ul>
+    </div>
+
+    <div class="safety-card reveal">
+      <span class="safety-icon-big">🌿</span>
+      <div class="safety-title">Cosmetice naturale & Bio</div>
+      <div class="safety-text">Certificările COSMOS Organic, ECOCERT și NATRUE stabilesc standarde pentru ingredientele de origine naturală și procesele de fabricație ecologice.</div>
+      <ul class="safety-list">
+        <li>Min. 95% ingrediente naturale</li>
+        <li>Fără coloranți sintetici</li>
+        <li>Fără parfumuri sintetice</li>
+        <li>Ambalaje biodegradabile/reciclabile</li>
+        <li>Fără teste pe animale (cruelty-free)</li>
+        <li>Agricultură ecologică certificată</li>
+      </ul>
+    </div>
+
+    <div class="safety-card reveal">
+      <span class="safety-icon-big">🔬</span>
+      <div class="safety-title">Interacțiuni periculoase</div>
+      <div class="safety-text">Amestecul nepotrivit de produse de curățare poate genera compuși toxici. Educația chimică de bază previne accidentele casnice.</div>
+      <ul class="safety-list">
+        <li>NaClO + NH₃ → Cloramina (toxic)</li>
+        <li>NaClO + HCl → Cl₂ gaz (extrem periculos)</li>
+        <li>H₂O₂ + oțet → Acid peracetic</li>
+        <li>Nu amesteca detergenți diferiți</li>
+        <li>Ventilazie adecvată obligatorie</li>
+        <li>EPP (mănuși, ochelari) la lucru concentrat</li>
+      </ul>
+    </div>
+
+    <div class="safety-card reveal">
+      <span class="safety-icon-big">💊</span>
+      <div class="safety-title">Cosmetice & Dermato</div>
+      <div class="safety-text">Produsele cosmetice pot interacționa cu tratamentele dermatologice. Consultarea unui medic dermatolog este esențială în cazul afecțiunilor pielii.</div>
+      <ul class="safety-list">
+        <li>Retinoizi + acid glicolic = iritație</li>
+        <li>Vit. C + niacinamidă la pH ≠</li>
+        <li>AHA/BHA → fotosensibilizare</li>
+        <li>Benzoil peroxid + Retin-A cu precauție</li>
+        <li>Perioadă de acomodare activilor</li>
+        <li>SPF obligatoriu cu acizi exfolianți</li>
+      </ul>
+    </div>
+
+    <div class="safety-card reveal">
+      <span class="safety-icon-big">♻️</span>
+      <div class="safety-title">Impact ecologic</div>
+      <div class="safety-text">Surfactanții și conservanții ajung în apele uzate. Biodegradabilitatea și toxicitatea acvatică sunt criterii esențiale în formularea modernă.</div>
+      <ul class="safety-list">
+        <li>Fosfații → eutrofizarea lacurilor</li>
+        <li>Triclosan → toxicitate pentru alge</li>
+        <li>Microplastice → bioaccumulare</li>
+        <li>SLES biodegradabil &gt; 90% în 28 zile</li>
+        <li>Soluții concentrate = ambalaj redus</li>
+        <li>Certificare AISE / EU Ecolabel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="facts-section">
+  <div class="section-label">09 — Știați că?</div>
+  <h2 class="section-title">Fapte Fascinante<br>din Chimia Igienei</h2>
+  <div class="divider"></div>
+
+  <div class="facts-grid">
+    <div class="fact-card reveal">
+      <div class="fact-num">FAPT 01</div>
+      <div class="fact-text">Săpunul nu ucide bacteriile — le desprinde mecanic de pe piele prin intermediul micelelor și le elimină prin clătire cu apă.</div>
+      <div class="fact-source">Sursa: CDC / Mecanisme de curățare</div>
+    </div>
+    <div class="fact-card reveal">
+      <div class="fact-num">FAPT 02</div>
+      <div class="fact-text">Apa caldă nu sterilizează mai bine decât apa rece — temperatura spălării pe mâini influențează confortul, nu eficacitatea antibacteriană.</div>
+      <div class="fact-source">Sursa: Journal of Food Protection</div>
+    </div>
+    <div class="fact-card reveal">
+      <div class="fact-num">FAPT 03</div>
+      <div class="fact-text">Microbiomul pielii conține peste 1.000 de specii bacteriene benefice. Produsele agresive pot distruge acest ecosistem protector.</div>
+      <div class="fact-source">Sursa: Nature Microbiology</div>
+    </div>
+    <div class="fact-card reveal">
+      <div class="fact-num">FAPT 04</div>
+      <div class="fact-text">Pasta de dinți cu fluor a redus incidența cariilor dentare cu 40-60% în țările dezvoltate în ultimii 50 de ani.</div>
+      <div class="fact-source">Sursa: WHO Oral Health Report</div>
+    </div>
+    <div class="fact-card reveal">
+      <div class="fact-num">FAPT 05</div>
+      <div class="fact-text">Molecula de apă (H₂O) este asimetrică și polară, ceea ce îi permite să dizolve compuși ionici și polari — motiv pentru care apa este „solventul universal" în igienă.</div>
+      <div class="fact-source">Sursa: Physical Chemistry Principles</div>
+    </div>
+    <div class="fact-card reveal">
+      <div class="fact-num">FAPT 06</div>
+      <div class="fact-text">Primele rețete de săpun au fost descoperite pe tăblițe cuneiforme babiloniene datând din 2800 î.Chr., combinând cenușă de lemn (K₂CO₃) cu grăsimi animale.</div>
+      <div class="fact-source">Sursa: Historia Chymiae</div>
+    </div>
+  </div>
+</section>
+
+<!-- BUBBLES ANIMATION -->
+<div class="bubbles-section">
+  <div style="text-align:center;margin-bottom:2rem;">
+    <div class="section-label">10 — Vizualizare</div>
+    <h2 class="section-title" style="font-size:2rem;">Formarea Micelelor</h2>
+    <p style="font-size:.8rem;color:var(--muted);max-width:500px;margin:0 auto;font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.8;">Vizualizare animată a micelelor de surfactant care captează particulele de grăsime</p>
+  </div>
+  <div class="bubble-wrap" id="bubbleWrap"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">ChemPure</span>
+      <p>Educație chimică avansată despre produsele de igienă și curățenie. Informații bazate pe surse științifice peer-reviewed și reglementări europene în vigoare.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Secțiuni</h4>
+      <ul>
+        <li><a href="#chimie">Fundamente</a></li>
+        <li><a href="#produse">Produse</a></li>
+        <li><a href="#reactii">Reacții</a></li>
+        <li><a href="#ingrediente">Ingrediente</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Chimie</h4>
+      <ul>
+        <li><a href="#ph">Scala pH</a></li>
+        <li><a href="#siguranta">Siguranță</a></li>
+        <li><a href="#reactii">Saponificare</a></li>
+        <li><a href="#">Surfactanți</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Resurse</h4>
+      <ul>
+        <li><a href="#">Regulament CE 1223/2009</a></li>
+        <li><a href="#">COSMOS Standard</a></li>
+        <li><a href="#">INCI Dictionary</a></li>
+        <li><a href="#">EU CosIng DB</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 ChemPure — Știința Igienei</span>
+    <span>Creat cu <span>⚗️</span> și chimie</span>
+  </div>
+</footer>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1500);
+});
+
+// ── CURSOR ──
+const cursor = document.querySelector('.cursor');
+const dot = cursor.querySelector('.cursor-dot');
+const ring = cursor.querySelector('.cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function animCursor(){
+  rx += (mx-rx)*.12; ry += (my-ry)*.12;
+  dot.style.transform = `translate(${mx}px,${my}px) translate(-50%,-50%)`;
+  ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width='60px'; ring.style.height='60px'; ring.style.opacity='.3'; });
+  el.addEventListener('mouseleave', () => { ring.style.width='36px'; ring.style.height='36px'; ring.style.opacity='.6'; });
+});
+
+// ── PARTICLES ──
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+window.addEventListener('resize', () => { canvas.width=window.innerWidth; canvas.height=window.innerHeight; });
+const particles = Array.from({length:80},()=>({
+  x:Math.random()*canvas.width, y:Math.random()*canvas.height,
+  vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3,
+  r: Math.random()*1.5+.5,
+  a: Math.random()*.5+.1,
+  c: Math.random()<.5 ? '0,229,255' : '123,47,255'
+}));
+(function animParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width) p.vx*=-1;
+    if(p.y<0||p.y>canvas.height) p.vy*=-1;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.c},${p.a})`;
+    ctx.fill();
+  });
+  // connect nearby
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(0,229,255,${.08*(1-d/120)})`;
+        ctx.lineWidth=.5;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animParticles);
+})();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+},{threshold:.12});
+revealEls.forEach(el=>io.observe(el));
+
+// ── COUNTER ANIMATION ──
+const counters = document.querySelectorAll('[data-target]');
+const cio = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target, target=+el.dataset.target;
+      let cur=0; const step=target/60;
+      const timer=setInterval(()=>{
+        cur+=step; if(cur>=target){ cur=target; clearInterval(timer); }
+        el.textContent=Math.round(cur)+(target===99?'%':target===7?'.0':'');
+      },16);
+      cio.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+counters.forEach(c=>cio.observe(c));
+
+// ── BUBBLES ──
+const bw = document.getElementById('bubbleWrap');
+function createBubble(){
+  const b=document.createElement('div');
+  b.className='bubble';
+  const sz=Math.random()*50+20;
+  b.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*95}%;--drift:${(Math.random()-.5)*80}px;animation-duration:${Math.random()*4+3}s;animation-delay:${Math.random()*3}s;`;
+  bw.appendChild(b);
+  setTimeout(()=>b.remove(), 7000);
+}
+setInterval(createBubble, 300);
+
+// ── PH BAR INDICATOR ──
+const phBar = document.getElementById('phBar');
+phBar.addEventListener('mousemove', e=>{
+  const rect=phBar.getBoundingClientRect();
+  const pct=(e.clientX-rect.left)/rect.width;
+  const ph=(pct*14).toFixed(1);
+  phBar.title=`pH ${ph}`;
+});
+
+// ── PARALLAX HERO ──
+window.addEventListener('scroll', ()=>{
+  const y=window.scrollY;
+  document.querySelector('.hero-content').style.transform=`translateY(${y*.2}px)`;
+});
+
+// ── NAV SCROLL EFFECT ──
+window.addEventListener('scroll', ()=>{
+  document.querySelector('nav').style.boxShadow = window.scrollY>50 ? '0 4px 40px rgba(0,0,0,.6)' : 'none';
+});
+
+// ── ELEMENT CARD PARTICLES ──
+document.querySelectorAll('.element-card').forEach(card=>{
+  card.addEventListener('mouseenter', ()=>{
+    const sym=card.querySelector('.el-symbol');
+    sym.style.textShadow='0 0 20px rgba(0,229,255,.8)';
+  });
+  card.addEventListener('mouseleave', ()=>{
+    card.querySelector('.el-symbol').style.textShadow='none';
+  });
+});
+</script>
 </body>
 </html>
